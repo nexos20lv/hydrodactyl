@@ -99,6 +99,7 @@ const UnifiedRouter = () => {
     // The plugin/mod installer is only relevant for Minecraft servers whose egg
     // advertises a mod or plugin loader (e.g. "mod/fabric", "plugin/paper").
     const showInstaller = eggFeatures.some((feature) => /^mod\//i.test(feature) || /^plugin\//i.test(feature));
+    const showSubdomain = eggFeatures.some((feature) => /^subdomain_/i.test(feature));
 
     // console.log('Current server state:', {
     //     id,
@@ -157,6 +158,7 @@ const UnifiedRouter = () => {
     const NavigationDatabases = useRef(null);
     const NavigationBackups = useRef(null);
     const NavigationNetworking = useRef(null);
+    const NavigationSubdomain = useRef(null);
     const NavigationUsers = useRef(null);
     const NavigationStartup = useRef(null);
     const NavigationSchedules = useRef(null);
@@ -253,6 +255,20 @@ const UnifiedRouter = () => {
                                         end: true,
                                         permission: 'allocation.*',
                                     },
+                                    ...(showSubdomain
+                                        ? [
+                                              {
+                                                  to: `/server/${id}/subdomain`,
+                                                  icon: GlobeIcon,
+                                                  text: 'Sous-domaine',
+                                                  minimizedText: 'Domaine',
+                                                  tabName: 'subdomain',
+                                                  ref: NavigationSubdomain,
+                                                  end: true,
+                                                  permission: 'allocation.*',
+                                              },
+                                          ]
+                                        : []),
                                     {
                                         to: `/server/${id}/users`,
                                         icon: UserMultiple02Icon,
@@ -351,7 +367,7 @@ const UnifiedRouter = () => {
                           end: true,
                       },
                   ],
-        [isServerRoute, id, egg_name, showInstaller, softwareEnabled, t],
+        [isServerRoute, id, egg_name, showInstaller, showSubdomain, softwareEnabled, t],
     );
     const bottomNavItems = customNavItems;
 

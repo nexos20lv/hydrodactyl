@@ -51,7 +51,7 @@ const LogoSection = memo(({ admin }: { admin?: boolean }) => {
     const content = (
         <>
             <Logo className='flex h-8 w-8 shrink-0 object-contain' />
-            <span className='sidebar-logo-name hydrodactyl-logo content-center truncate text-sm font-semibold leading-tight tracking-wide text-cream-50'>
+            <span className='sidebar-logo-name hydrodactyl-logo content-center truncate text-sm font-semibold leading-tight tracking-tight text-primary'>
                 {siteName}
             </span>
         </>

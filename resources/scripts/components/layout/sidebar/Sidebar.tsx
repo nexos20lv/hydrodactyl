@@ -110,7 +110,7 @@ export default memo(function Sidebar({ navItems, bottomNavItems = [], className,
                 className,
             )}
         >
-            <div className='sidebar-indicator absolute bg-mocha-400 border border-mocha-300 left-8 rounded-xl pointer-events-none' />
+            <div className='sidebar-indicator absolute bg-[var(--md-sys-color-primary-container,var(--color-mocha-400))] left-8 rounded-full pointer-events-none' />
             <ul className='sidebar-nav-main flex flex-col text-sm'>
                 {navItems.map((item, index) => {
                     const isActive = currentActiveTab === item.tabName;

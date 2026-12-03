@@ -12,10 +12,10 @@ import { bytesToString, formatNumber, ip } from '@/lib/formatters';
 const isAlarmState = (current: number, limit: number): boolean => limit > 0 && current / (limit * 1024 * 1024) >= 0.9;
 
 const StatusIndicatorBox = styled.div<{ $status: ServerPowerState }>`
-transition: all 250ms ease-in-out;
-padding: 1.75rem 2rem;
+transition: background-color 160ms cubic-bezier(0.2, 0, 0, 1), border-color 160ms cubic-bezier(0.2, 0, 0, 1), transform 120ms cubic-bezier(0.2, 0, 0, 1);
+padding: 1.375rem 1.75rem;
 cursor: pointer;
-border-radius: 0.75rem;
+border-radius: 1.25rem;
 display: flex;
 align-items: center;
 justify-content: space-between;
@@ -25,41 +25,40 @@ position: relative;
         padding: 1rem 1.25rem;
     }
 
-    &:hover {
-    border: 1px solid #ffffff11;
-}
+    &:active {
+        transform: scale(0.995);
+    }
 
     & .status-bar {
-    width: 12px;
-    height: 12px;
-    min-width: 12px;
-    min-height: 12px;
-    background-color: #ffffff11;
+    width: 10px;
+    height: 10px;
+    min-width: 10px;
+    min-height: 10px;
     z-index: 20;
     border-radius: 9999px;
-    transition: all 250ms ease-in-out;
+    transition: background-color 180ms cubic-bezier(0.2, 0, 0, 1);
 
     box-shadow: ${({ $status }) => {
         if (!$status || $status === 'offline') {
-            return '0 0 12px 1px #C74343';
+            return '0 0 0 3px rgba(239, 68, 68, 0.18)';
         } else if ($status === 'running') {
-            return '0 0 12px 1px #43C760';
+            return '0 0 0 3px rgba(52, 211, 153, 0.2)';
         } else if ($status === 'installing') {
-            return '0 0 12px 1px #4381c7';
+            return '0 0 0 3px rgba(96, 165, 250, 0.2)';
         } else {
-            return '0 0 12px 1px #c7aa43';
+            return '0 0 0 3px rgba(251, 191, 36, 0.2)';
         }
     }};
 
-    background: ${({ $status }) => {
+    background-color: ${({ $status }) => {
         if (!$status || $status === 'offline') {
-            return 'linear-gradient(180deg, #C74343 0%, #C74343 100%)';
+            return '#ef4444';
         } else if ($status === 'running') {
-            return 'linear-gradient(180deg, #91FFA9 0%, #43C760 100%)';
+            return '#34d399';
         } else if ($status === 'installing') {
-            return 'linear-gradient(180deg, #91c7ff 0%, #4381c7 100%)';
+            return '#60a5fa';
         } else {
-            return 'linear-gradient(180deg, #c7aa43 0%, #c7aa43 100%)';
+            return '#fbbf24';
         }
     }};
     }
@@ -122,26 +121,26 @@ const ServerRow = ({ server, className, hideGroup, dragHandleProps }: ServerRowP
         <StatusIndicatorBox
             as={Link}
             to={`/server/${server.id}`}
-            className={`${className} group bg-mocha-500 hover:bg-mocha-400 border border-[1px] border-mocha-400 hover:border-mocha-400`}
+            className={`${className} group bg-[var(--md-sys-color-surface-container,var(--color-mocha-500))] hover:bg-[var(--md-sys-color-surface-container-high,var(--color-mocha-400))] border border-[var(--md-sys-color-outline-variant,var(--color-mocha-400))]`}
             $status={stats?.status || 'offline'}
         >
             <div className={`flex items-center min-w-0 gap-2`}>
                 <div
                     {...dragHandleProps}
-                    className={`opacity-0 group-hover:opacity-100 transition-opacity duration-150 text-cream-400/50 hover:text-cream-200 cursor-grab active:cursor-grabbing p-1 -ml-2 rounded flex items-center justify-center shrink-0 select-none ${dragHandleProps?.className || ''}`}
+                    className={`opacity-0 group-hover:opacity-100 transition-opacity duration-150 text-secondary hover:text-primary cursor-grab active:cursor-grabbing p-1 -ml-2 rounded-lg flex items-center justify-center shrink-0 select-none ${dragHandleProps?.className || ''}`}
                     title={t('dashboard.drag_to_reorder')}
                 >
                     <Grip className='w-4 h-4 pointer-events-none' />
                 </div>
                 <div className='flex flex-col min-w-0'>
-                    <div className='flex items-center gap-2 min-w-0'>
-                        <p className={`text-xl tracking-tight font-bold truncate min-w-0 max-w-full sm:max-w-[20vw]`}>
+                    <div className='flex items-center gap-2.5 min-w-0'>
+                        <p className={`text-lg tracking-tight font-semibold truncate min-w-0 max-w-full sm:max-w-[20vw]`}>
                             {server.name}
                         </p>{' '}
                         <div className={'status-bar'} />
                     </div>
                     <div className='flex items-center gap-2 min-w-0'>
-                        <p className='text-sm text-secondary truncate'>
+                        <p className='text-sm text-secondary truncate tabular-nums'>
                             {server.allocations
                                 .filter((alloc) => alloc.isDefault)
                                 .map((allocation) => (
@@ -151,7 +150,7 @@ const ServerRow = ({ server, className, hideGroup, dragHandleProps }: ServerRowP
                                 ))}
                         </p>
                         {server.group && !hideGroup && (
-                            <span className='inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold bg-accent/10 text-accent border border-accent/20'>
+                            <span className='inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[var(--md-sys-color-primary-container,var(--color-mocha-400))] text-[var(--md-sys-color-on-primary-container,var(--color-accent))]'>
                                 {server.group.name}
                             </span>
                         )}
@@ -159,7 +158,7 @@ const ServerRow = ({ server, className, hideGroup, dragHandleProps }: ServerRowP
                 </div>
             </div>
             <div
-                className={`h-full hidden sm:flex items-center justify-center bg-mocha-500 border-[1px] border-[#ffffff11] shadow-xs rounded-md w-fit min-w-0 max-w-full flex-wrap whitespace-nowrap px-4 py-2 text-sm gap-4`}
+                className={`h-full hidden sm:flex items-center justify-center bg-[var(--md-sys-color-surface-container-low,var(--color-bg-lowered))] rounded-xl w-fit min-w-0 max-w-full flex-wrap whitespace-nowrap px-4 py-2 text-sm gap-5 tabular-nums`}
             >
                 {!stats || isSuspended || isInstalling ? (
                     isSuspended ? (

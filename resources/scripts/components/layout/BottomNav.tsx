@@ -48,18 +48,22 @@ const BottomNav = memo(({ items }: BottomNavProps) => {
                         'group flex w-full flex-col items-center justify-center gap-1 py-2 touch-manipulation';
                     const content = (
                         <>
-                            <HugeiconsIcon
-                                className={cn(
-                                    'size-5 transition-colors',
-                                    active ? 'text-hydro-400' : 'text-secondary group-hover:text-primary',
-                                )}
-                                strokeWidth={2}
-                                icon={item.icon}
-                            />
                             <span
                                 className={cn(
-                                    'max-w-full truncate text-[10px] leading-none transition-colors',
-                                    active ? 'font-semibold text-hydro-400' : 'text-secondary group-hover:text-primary',
+                                    'flex items-center justify-center rounded-full px-4 py-1 transition-[background-color,color] duration-150',
+                                    active
+                                        ? 'bg-[var(--md-sys-color-primary-container,var(--color-mocha-400))] text-[var(--md-sys-color-on-primary-container,var(--color-hydro-400))]'
+                                        : 'text-secondary group-hover:text-primary',
+                                )}
+                            >
+                                <HugeiconsIcon className='size-5' strokeWidth={2} icon={item.icon} />
+                            </span>
+                            <span
+                                className={cn(
+                                    'max-w-full truncate text-[10px] leading-none transition-colors duration-150',
+                                    active
+                                        ? 'font-semibold text-[var(--md-sys-color-on-surface,var(--color-primary))]'
+                                        : 'text-secondary group-hover:text-primary',
                                 )}
                             >
                                 {label}

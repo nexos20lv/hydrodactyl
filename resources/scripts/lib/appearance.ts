@@ -10,6 +10,7 @@ export const appearanceAccents = {
 } as const;
 
 export const appearancePalettes = {
+    materialyou: 'Material You',
     neutral: 'Neutral',
     obsidian: 'Obsidian',
     dracula: 'Dracula',
@@ -45,7 +46,7 @@ export function parseAppearance(value: string | null): Appearance {
         palette:
             typeof saved?.palette === 'string' && Object.hasOwn(appearancePalettes, saved.palette)
                 ? saved.palette
-                : 'neutral',
+                : 'materialyou',
     };
 }
 

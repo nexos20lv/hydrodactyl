@@ -8,6 +8,7 @@ import PageContentBlock from '@/components/elements/PageContentBlock';
 import Spinner from '@/components/elements/Spinner';
 import Console from '@/components/server/console/Console';
 import StatGraphs from '@/components/server/console/StatGraphs';
+import SubdomainBadge from '@/components/server/console/SubdomainBadge';
 import PowerButtons from '@/components/server/header/PowerButtons';
 import { useTranslation } from '@/i18n/I18nProvider';
 import { ServerContext } from '@/state/server';
@@ -43,6 +44,7 @@ const ServerConsoleContainer = () => {
                 </div>
                 <div className='relative w-full overflow-x-visible lg:w-(--sidebar-full-width) lg:overflow-y-auto lg:flex-none lg:-mb-(--main-wrapper-spacing) lg:pb-(--main-wrapper-spacing)'>
                     <div className='flex flex-col gap-4'>
+                        <SubdomainBadge />
                         <Spinner.Suspense>
                             <StatGraphs />
                         </Spinner.Suspense>

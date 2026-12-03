@@ -121,6 +121,112 @@
     --color-primary: #40352b;
 }
 
+/* Material You (Material Design 3) — dynamic tonal scheme for NXSLab */
+:root[data-theme="dark"][data-palette="materialyou"],
+:root:not([data-theme="light"])[data-palette="materialyou"],
+.appearance-preview:not([data-theme="light"])[data-palette="materialyou"] {
+    --panel-ink-rgb: 234, 230, 242;
+    --md-sys-color-surface: #121116;
+    --md-sys-color-surface-container-lowest: #0d0c11;
+    --md-sys-color-surface-container-low: #17151d;
+    --md-sys-color-surface-container: #1e1b26;
+    --md-sys-color-surface-container-high: #272332;
+    --md-sys-color-surface-container-highest: #322d40;
+    --md-sys-color-on-surface: #eae6f2;
+    --md-sys-color-on-surface-variant: #c4bdd1;
+    --md-sys-color-outline: rgba(203, 196, 214, 0.24);
+    --md-sys-color-outline-variant: rgba(203, 196, 214, 0.11);
+    --md-sys-color-primary: color-mix(in oklch, var(--panel-accent) 78%, white);
+    --md-sys-color-on-primary: #221048;
+    --md-sys-color-primary-container: color-mix(in oklch, var(--panel-accent) 28%, #1e1b26);
+    --md-sys-color-on-primary-container: color-mix(in oklch, var(--panel-accent) 88%, white);
+
+    --palette-canvas: var(--md-sys-color-surface);
+    --palette-background: var(--md-sys-color-surface-container-low);
+    --palette-raised: var(--md-sys-color-surface-container);
+    --palette-lowered: var(--md-sys-color-surface-container-lowest);
+    --palette-foreground: var(--md-sys-color-on-surface);
+    --palette-muted: var(--md-sys-color-on-surface-variant);
+
+    --color-canvas: var(--md-sys-color-surface);
+    --color-bg: var(--md-sys-color-surface-container-low);
+    --color-bg-raised: var(--md-sys-color-surface-container);
+    --color-bg-lowered: var(--md-sys-color-surface-container-lowest);
+    --color-overlay: var(--md-sys-color-surface-container-high);
+    --color-primary: var(--md-sys-color-on-surface);
+    --color-secondary: var(--md-sys-color-on-surface-variant);
+    --color-accent: var(--md-sys-color-primary);
+    --color-accent-foreground: var(--md-sys-color-on-primary);
+
+    --color-cream-50: #faf8ff;
+    --color-cream-100: #f3effb;
+    --color-cream-200: #ece6f6;
+    --color-cream-300: #e7e1f2;
+    --color-cream-400: #eae6f2;
+    --color-cream-500: #d5cedf;
+
+    --color-mocha-50: #9991a8;
+    --color-mocha-100: #7e768d;
+    --color-mocha-200: #5a5368;
+    --color-mocha-300: var(--md-sys-color-surface-container-highest);
+    --color-mocha-400: var(--md-sys-color-surface-container-high);
+    --color-mocha-500: var(--md-sys-color-surface-container);
+    --color-mocha-600: var(--md-sys-color-surface-container-low);
+    --color-mocha-700: var(--md-sys-color-surface);
+}
+
+:root[data-theme="light"][data-palette="materialyou"],
+.appearance-preview[data-theme="light"][data-palette="materialyou"] {
+    --panel-ink-rgb: 29, 27, 32;
+    --md-sys-color-surface: #fef7ff;
+    --md-sys-color-surface-container-lowest: #ffffff;
+    --md-sys-color-surface-container-low: #f7f2fa;
+    --md-sys-color-surface-container: #f3edf7;
+    --md-sys-color-surface-container-high: #ece6f0;
+    --md-sys-color-surface-container-highest: #e3dce9;
+    --md-sys-color-on-surface: #1d1b20;
+    --md-sys-color-on-surface-variant: #49454f;
+    --md-sys-color-outline: rgba(73, 69, 79, 0.28);
+    --md-sys-color-outline-variant: rgba(73, 69, 79, 0.14);
+    --md-sys-color-primary: color-mix(in oklch, var(--panel-accent) 46%, #1f1238);
+    --md-sys-color-on-primary: #ffffff;
+    --md-sys-color-primary-container: color-mix(in oklch, var(--panel-accent) 24%, #ffffff);
+    --md-sys-color-on-primary-container: color-mix(in oklch, var(--panel-accent) 32%, #180833);
+
+    --palette-canvas: var(--md-sys-color-surface);
+    --palette-background: var(--md-sys-color-surface-container-low);
+    --palette-raised: var(--md-sys-color-surface-container-lowest);
+    --palette-lowered: var(--md-sys-color-surface-container-high);
+    --palette-foreground: var(--md-sys-color-on-surface);
+    --palette-muted: var(--md-sys-color-on-surface-variant);
+
+    --color-canvas: var(--md-sys-color-surface);
+    --color-bg: var(--md-sys-color-surface-container-low);
+    --color-bg-raised: var(--md-sys-color-surface-container-lowest);
+    --color-bg-lowered: var(--md-sys-color-surface-container);
+    --color-overlay: var(--md-sys-color-surface-container-high);
+    --color-primary: var(--md-sys-color-on-surface);
+    --color-secondary: var(--md-sys-color-on-surface-variant);
+    --color-accent: var(--md-sys-color-primary);
+    --color-accent-foreground: var(--md-sys-color-on-primary);
+
+    --color-cream-50: #141218;
+    --color-cream-100: #1d1b20;
+    --color-cream-200: #2b2930;
+    --color-cream-300: #36333c;
+    --color-cream-400: #1d1b20;
+    --color-cream-500: #49454f;
+
+    --color-mocha-50: #6b6674;
+    --color-mocha-100: #857f8e;
+    --color-mocha-200: #aea8b8;
+    --color-mocha-300: var(--md-sys-color-outline-variant);
+    --color-mocha-400: var(--md-sys-color-surface-container-high);
+    --color-mocha-500: var(--md-sys-color-surface-container-lowest);
+    --color-mocha-600: var(--md-sys-color-surface-container);
+    --color-mocha-700: var(--md-sys-color-surface);
+}
+
 :root[data-theme="dark"][data-palette="obsidian"],
 .appearance-preview[data-theme="dark"][data-palette="obsidian"] {
     --palette-canvas: #0b0c12;

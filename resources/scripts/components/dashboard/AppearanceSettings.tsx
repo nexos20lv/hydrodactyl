@@ -6,9 +6,9 @@ import { type Appearance, type AppearanceMode, appearanceAccents, appearancePale
 
 const radioClass = 'sr-only';
 const choiceClass =
-    'flex min-h-11 min-w-0 cursor-pointer items-center rounded-lg border border-mocha-50 bg-mocha-600 p-3 text-sm has-[:checked]:border-hydro-400 has-[:checked]:ring-2 has-[:checked]:ring-hydro-400 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-hydro-400';
+    'flex min-h-11 min-w-0 cursor-pointer items-center rounded-full border border-[var(--md-sys-color-outline-variant,var(--color-mocha-50))] bg-[var(--md-sys-color-surface-container-low,var(--color-mocha-600))] px-4 py-2.5 text-sm transition-[background-color,border-color] duration-150 has-[:checked]:border-[var(--md-sys-color-primary,var(--color-hydro-400))] has-[:checked]:bg-[var(--md-sys-color-primary-container,var(--color-mocha-500))] has-[:checked]:text-[var(--md-sys-color-on-primary-container,var(--color-primary))] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-hydro-400';
 const paletteChoiceClass =
-    'flex min-h-24 min-w-0 cursor-pointer flex-col gap-3 rounded-xl border border-mocha-50 bg-mocha-600 p-3 text-sm transition-colors hover:border-mocha-100 has-[:checked]:border-hydro-400 has-[:checked]:bg-mocha-500 has-[:checked]:ring-2 has-[:checked]:ring-hydro-400 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-hydro-400';
+    'flex min-h-24 min-w-0 cursor-pointer flex-col gap-3 rounded-2xl border border-[var(--md-sys-color-outline-variant,var(--color-mocha-50))] bg-[var(--md-sys-color-surface-container-low,var(--color-mocha-600))] p-3.5 text-sm transition-[background-color,border-color] duration-150 hover:border-mocha-100 has-[:checked]:border-[var(--md-sys-color-primary,var(--color-hydro-400))] has-[:checked]:bg-[var(--md-sys-color-primary-container,var(--color-mocha-500))] has-[:checked]:ring-2 has-[:checked]:ring-[var(--md-sys-color-primary,var(--color-hydro-400))] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-hydro-400';
 
 export default function AppearanceSettings() {
     const { t } = useTranslation();

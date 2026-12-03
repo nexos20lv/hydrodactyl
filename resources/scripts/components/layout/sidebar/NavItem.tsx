@@ -18,7 +18,8 @@ interface RenderedNavItem {
 
 const NavItem = memo(({ to, icon, text, itemRef, end, permission, onNavClick, hardNav }: RenderedNavItem) => {
     const isExternal = /^https?:\/\//i.test(to);
-    const className = 'nav-item flex items-center duration-200 select-none font-medium relative opacity-40 ';
+    const className =
+        'nav-item flex items-center transition-[color,transform] duration-150 select-none font-medium relative text-secondary';
     const content = (
         <>
             <HugeiconsIcon className='nav-icon size-5 shrink-0 transition-transform' strokeWidth={2} icon={icon} />

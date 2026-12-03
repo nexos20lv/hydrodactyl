@@ -2684,6 +2684,7 @@
         "switch_light": "Switch to light mode",
         "switch_dark": "Switch to dark mode",
         "palettes": {
+            "materialyou": "Material You",
             "neutral": "Neutral",
             "obsidian": "Obsidian",
             "dracula": "Dracula",

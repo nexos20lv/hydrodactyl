@@ -7,6 +7,7 @@ import {
     Database,
     FolderOpen,
     Gear,
+    Globe,
     House,
     PencilToLine,
     Persons,
@@ -27,6 +28,7 @@ const DatabasesContainer = lazy(() => import('@/components/server/databases/Data
 const FileManagerContainer = lazy(() => import('@/components/server/files/FileManagerContainer'));
 const InstallerContainer = lazy(() => import('@/components/server/installer/InstallerContainer'));
 const NetworkContainer = lazy(() => import('@/components/server/network/NetworkContainer'));
+const SubdomainPage = lazy(() => import('@/components/server/network/SubdomainPage'));
 const ServerActivityLogContainer = lazy(() => import('@/components/server/ServerActivityLogContainer'));
 const ScheduleContainer = lazy(() => import('@/components/server/schedules/ScheduleContainer'));
 const SettingsContainer = lazy(() => import('@/components/server/settings/SettingsContainer'));
@@ -189,6 +191,16 @@ const routes: Routes = {
             icon: BranchesDown,
             featureLimit: 'network',
             end: true,
+        },
+        {
+            route: 'subdomain/*',
+            path: 'subdomain',
+            permission: 'allocation.*',
+            name: 'server.network.subdomains',
+            component: SubdomainPage,
+            icon: Globe,
+            end: true,
+            eggFeature: /^subdomain_/i,
         },
         {
             route: 'users/new',

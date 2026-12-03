@@ -109,13 +109,13 @@ export default createGlobalStyle`
     [cmdk-root] {
         max-width: 640px;
         width: 100%;
-        border-radius: 16px;
+        border-radius: 24px;
         overflow: hidden;
         padding: 0;
         outline: none;
-        background: var(--color-bg-raised);
-        backdrop-filter: blur(20px);
-        box-shadow: rgba(0, 0, 0, 0.5) 0px 16px 70px;
+        background: var(--md-sys-color-surface-container-high, var(--color-bg-raised));
+        border: 1px solid var(--md-sys-color-outline-variant, var(--color-mocha-300));
+        box-shadow: rgba(0, 0, 0, 0.35) 0px 16px 48px;
         position: relative;
         display: flex;
         flex-direction: column;

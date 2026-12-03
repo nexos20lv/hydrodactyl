@@ -94,7 +94,7 @@ function LoginContainer() {
             })}
         >
             {({ isSubmitting }) => (
-                <LoginFormContainer className='mx-auto flex w-full max-w-md flex-col gap-6 rounded-2xl border border-cream-500/10 bg-bg-raised p-8 shadow-xl shadow-black/40'>
+                <LoginFormContainer className='mx-auto flex w-full max-w-md flex-col gap-5 rounded-[28px] border border-[var(--md-sys-color-outline-variant,var(--color-mocha-400))] bg-[var(--md-sys-color-surface-container,var(--color-bg-raised))] p-8'>
                     <TitleSection title={t('auth.login.title')} />
                     <div className=''>
                         <Field
@@ -106,7 +106,7 @@ function LoginContainer() {
                         />
                     </div>
 
-                    <div className={`relative mt-6`}>
+                    <div className='relative'>
                         <Field
                             id='password'
                             type={'password'}
@@ -117,7 +117,7 @@ function LoginContainer() {
                     </div>
 
                     <Captcha
-                        className='mt-6'
+                        className='mt-2'
                         onError={(error) => {
                             console.error('Captcha error:', error);
                             clearAndAddHttpError({
@@ -126,9 +126,9 @@ function LoginContainer() {
                         }}
                     />
 
-                    <div className='flex w-full flex-col gap-4 sm:flex-row sm:justify-between sm:items-center'>
+                    <div className='flex w-full flex-col gap-4 pt-2 sm:flex-row sm:justify-between sm:items-center'>
                         <Button
-                            className={`bg-mocha-100 rounded-lg p-2 px-4 text-black hover:cursor-pointer hover:bg-mocha-200 ease-in-out w-full sm:w-auto`}
+                            className='rounded-full bg-[var(--md-sys-color-primary,var(--color-accent))] px-6 py-2.5 font-medium text-[var(--md-sys-color-on-primary,var(--color-accent-foreground))] transition-[opacity,transform] duration-150 hover:cursor-pointer hover:opacity-90 active:scale-[0.97] w-full sm:w-auto'
                             type={'submit'}
                             size={'xlarge'}
                             isLoading={isSubmitting}

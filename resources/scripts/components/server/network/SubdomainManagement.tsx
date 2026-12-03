@@ -1,3 +1,4 @@
+import copy from 'copy-to-clipboard';
 import { Field, Form, Formik, type FormikHelpers } from 'formik';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as yup from 'yup';
@@ -33,7 +34,7 @@ const CleanInput = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<
     ({ className = '', ...props }, ref) => (
         <input
             ref={ref}
-            className={`border-0 bg-transparent focus:ring-0 outline-none text-primary placeholder-zinc-400 ${className}`}
+            className={`border-0 bg-transparent focus:ring-0 outline-none text-primary placeholder:text-secondary/60 ${className}`}
             {...props}
         />
     ),
@@ -44,7 +45,7 @@ const CleanSelect = React.forwardRef<HTMLSelectElement, React.SelectHTMLAttribut
     ({ className = '', children, ...props }, ref) => (
         <select
             ref={ref}
-            className={`border-0 bg-transparent focus:ring-0 outline-none text-zinc-300 ${className}`}
+            className={`border-0 bg-bg-lowered focus:ring-0 outline-none text-primary ${className}`}
             {...props}
         >
             {children}
@@ -76,6 +77,7 @@ const SubdomainManagement = () => {
     } | null>(null);
     const [isEditing, setIsEditing] = useState(false);
     const [showDeleteConfirmation, setShowDeleteConfirmation] = useState(false);
+    const [copied, setCopied] = useState(false);
 
     const uuid = ServerContext.useStoreState((state) => state.server.data?.uuid);
     const { clearFlashes, clearAndAddHttpError } = useFlashKey('server:network:subdomain');
@@ -166,6 +168,7 @@ const SubdomainManagement = () => {
             setLoading(true);
             await setSubdomain(uuid, values.subdomain.trim(), parseInt(values.domain_id, 10));
             await loadSubdomainInfo();
+            window.dispatchEvent(new CustomEvent('nxslab:subdomain-updated', { detail: { uuid } }));
             setAvailabilityStatus(null);
             if (isEditing) {
                 setIsEditing(false);
@@ -186,6 +189,7 @@ const SubdomainManagement = () => {
             setLoading(true);
             await deleteSubdomain(uuid);
             await loadSubdomainInfo();
+            window.dispatchEvent(new CustomEvent('nxslab:subdomain-updated', { detail: { uuid } }));
             setAvailabilityStatus(null);
             setShowDeleteConfirmation(false);
         } catch (error) {
@@ -276,20 +280,42 @@ const SubdomainManagement = () => {
             {subdomainInfo?.current_subdomain && !isEditing ? (
                 /* Current Subdomain Display Mode */
                 <div className='space-y-4'>
-                    <div className='bg-[#ffffff08] border border-[#ffffff15] rounded-lg p-4'>
-                        <div className='flex items-center justify-between'>
-                            <div>
-                                <p className='text-sm text-zinc-400 mb-2'>{t('server.network.subdomain.current')}</p>
-                                <p className='text-lg font-medium text-primary font-mono'>
+                    <div className='rounded-2xl border border-[var(--md-sys-color-outline-variant,var(--color-mocha-400))] bg-bg-lowered p-4'>
+                        <div className='flex flex-wrap items-center justify-between gap-3'>
+                            <div className='min-w-0'>
+                                <p className='text-xs text-secondary mb-1'>{t('server.network.subdomain.current')}</p>
+                                <p className='text-lg font-medium text-primary font-mono truncate'>
                                     {subdomainInfo?.current_subdomain?.attributes?.full_domain}
                                 </p>
                             </div>
+                            <Button
+                                type='button'
+                                variant='secondary'
+                                size='sm'
+                                onClick={() => {
+                                    const full = subdomainInfo?.current_subdomain?.attributes?.full_domain;
+                                    if (full) {
+                                        copy(full);
+                                        setCopied(true);
+                                        setTimeout(() => setCopied(false), 1800);
+                                    }
+                                }}
+                            >
+                                {copied ? 'Copié' : 'Copier'}
+                            </Button>
                         </div>
                     </div>
-                    <div className='flex items-center justify-end gap-3 pt-4 border-t border-[#ffffff15]'>
+                    <p className='text-xs text-secondary'>
+                        Vos joueurs peuvent se connecter avec{' '}
+                        <code className='rounded-full bg-bg-lowered px-2 py-0.5 font-mono text-[var(--md-sys-color-primary,var(--color-hydro-400))]'>
+                            {subdomainInfo?.current_subdomain?.attributes?.full_domain}
+                        </code>{' '}
+                        sans saisir de port numérique.
+                    </p>
+                    <div className='flex items-center justify-end gap-3 pt-4 border-t border-[var(--md-sys-color-outline-variant,var(--color-mocha-400))]'>
                         <Button
                             type='button'
-                            variant='attention'
+                            variant='destructive'
                             onClick={() => setShowDeleteConfirmation(true)}
                             disabled={loading}
                         >
@@ -325,12 +351,12 @@ const SubdomainManagement = () => {
                                     label={t('server.network.subdomain.label')}
                                     description={t('server.network.subdomain.description')}
                                 >
-                                    <div className='flex items-center border border-[#ffffff15] overflow-hidden hover:border-[#ffffff25] transition-colors'>
+                                    <div className='flex items-center rounded-xl border border-[var(--md-sys-color-outline-variant,var(--color-mocha-400))] bg-bg-lowered overflow-hidden focus-within:border-[var(--md-sys-color-primary,var(--color-hydro-400))] transition-colors'>
                                         <Field
                                             as={CleanInput}
                                             name='subdomain'
                                             placeholder={t('server.network.subdomain.placeholder')}
-                                            className='flex-1 px-4 py-3'
+                                            className='flex-1 px-4 py-3 font-mono'
                                             onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                                                 const value = e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '');
                                                 setFieldValue('subdomain', value);
@@ -344,11 +370,11 @@ const SubdomainManagement = () => {
                                                 }
                                             }}
                                         />
-                                        <div className='border-l border-[#ffffff15]'>
+                                        <div className='border-l border-[var(--md-sys-color-outline-variant,var(--color-mocha-400))]'>
                                             <Field
                                                 as={CleanSelect}
                                                 name='domain_id'
-                                                className='min-w-[140px] px-4 py-3'
+                                                className='min-w-[140px] px-4 py-3 font-mono'
                                                 onChange={(e: React.ChangeEvent<HTMLSelectElement>) => {
                                                     const value = e.target.value;
                                                     setFieldValue('domain_id', value);
@@ -372,7 +398,7 @@ const SubdomainManagement = () => {
                                 {/* Availability Status */}
                                 {(checkingAvailability || availabilityStatus) && (
                                     <div
-                                        className={`rounded-lg p-4 border ${checkingAvailability ? 'bg-blue-500/10 border-blue-500/20' : availabilityStatus?.available ? 'bg-green-500/10 border-green-500/20' : 'bg-red-500/10 border-red-500/20'}`}
+                                        className={`rounded-xl p-3.5 border ${checkingAvailability ? 'bg-blue-500/10 border-blue-500/20' : availabilityStatus?.available ? 'bg-emerald-500/10 border-emerald-500/20' : 'bg-red-500/10 border-red-500/20'}`}
                                     >
                                         {checkingAvailability ? (
                                             <div className='flex items-center text-sm text-blue-300'>
@@ -382,10 +408,10 @@ const SubdomainManagement = () => {
                                         ) : (
                                             availabilityStatus && (
                                                 <div
-                                                    className={`text-sm flex items-center font-medium ${availabilityStatus.available ? 'text-green-300' : 'text-red-300'}`}
+                                                    className={`text-sm flex items-center font-medium ${availabilityStatus.available ? 'text-emerald-400' : 'text-red-400'}`}
                                                 >
                                                     <div
-                                                        className={`w-3 h-3 rounded-full mr-3 ${availabilityStatus.available ? 'bg-green-400' : 'bg-red-400'}`}
+                                                        className={`w-2.5 h-2.5 rounded-full mr-3 ${availabilityStatus.available ? 'bg-emerald-400' : 'bg-red-400'}`}
                                                     ></div>
                                                     {availabilityStatus.message}
                                                 </div>
@@ -396,12 +422,12 @@ const SubdomainManagement = () => {
                             </div>
 
                             {/* Action Buttons */}
-                            <div className='flex items-center justify-end gap-3 pt-6 border-t border-[#ffffff15]'>
+                            <div className='flex items-center justify-end gap-3 pt-5 border-t border-[var(--md-sys-color-outline-variant,var(--color-mocha-400))]'>
                                 {isEditing ? (
                                     <>
                                         <Button
                                             type='button'
-                                            variant='secondary'
+                                            variant='outline'
                                             onClick={() => {
                                                 setIsEditing(false);
                                                 resetForm();
@@ -413,7 +439,6 @@ const SubdomainManagement = () => {
                                         </Button>
                                         <Button
                                             type='submit'
-                                            variant='secondary'
                                             disabled={
                                                 isSubmitting ||
                                                 loading ||
@@ -431,7 +456,6 @@ const SubdomainManagement = () => {
                                 ) : (
                                     <Button
                                         type='submit'
-                                        variant='secondary'
                                         disabled={
                                             isSubmitting ||
                                             loading ||

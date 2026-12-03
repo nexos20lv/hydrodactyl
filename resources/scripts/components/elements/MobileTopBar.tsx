@@ -52,7 +52,7 @@ const MobileTopBar = ({ onMenuToggle, onTriggerLogout, onSelectAdminPanel, rootA
     };
 
     return (
-        <div className='lg:hidden fixed top-0 left-0 right-0 z-50 bg-[#1a1a1a] border-b border-[#ffffff08] h-16 flex items-center justify-between px-4'>
+        <div className='lg:hidden fixed top-0 left-0 right-0 z-50 bg-bg-lowered border-b border-[var(--md-sys-color-outline-variant,var(--color-mocha-400))] h-16 flex items-center justify-between px-4'>
             {/* Logo */}
             <NavLink to={'/'} className='flex shrink-0 h-8 w-fit'>
                 <Logo uniqueId='mobile-topbar' />
@@ -64,7 +64,7 @@ const MobileTopBar = ({ onMenuToggle, onTriggerLogout, onSelectAdminPanel, rootA
                     <DropdownMenuTrigger asChild>
                         <button
                             type='button'
-                            className='w-10 h-10 flex items-center justify-center rounded-md text-white hover:bg-[#ffffff11] p-2 cursor-pointer'
+                            className='w-10 h-10 flex items-center justify-center rounded-full text-primary hover:bg-mocha-400/60 transition-colors p-2 cursor-pointer'
                         >
                             <svg
                                 xmlns='http://www.w3.org/2000/svg'
@@ -99,7 +99,7 @@ const MobileTopBar = ({ onMenuToggle, onTriggerLogout, onSelectAdminPanel, rootA
                 <button
                     type='button'
                     onClick={handleMenuToggle}
-                    className='w-10 h-10 flex items-center justify-center rounded-md text-white hover:bg-[#ffffff11] p-2 cursor-pointer'
+                    className='w-10 h-10 flex items-center justify-center rounded-full text-primary hover:bg-mocha-400/60 transition-colors p-2 cursor-pointer'
                     aria-label={t('panel.toggle_navigation')}
                 >
                     <BarsPlay width={22} height={22} fill='currentColor' />

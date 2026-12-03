@@ -15,6 +15,7 @@
         "switch_light": "Canvia al mode clar",
         "switch_dark": "Canvia al mode fosc",
         "palettes": {
+            "materialyou": "Material You",
             "neutral": "Neutre",
             "obsidian": "Obsidiana",
             "dracula": "Dracula",

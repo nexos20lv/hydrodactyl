@@ -2,8 +2,8 @@
 
 :root {
     --sidebar-initial-top: 0px; /* 16px */
-    --sidebar-transition-indicator: 0.2s cubic-bezier(0.22, 0.61, 0.36, 1);
-    --sidebar-transition-sidebar: 0.4s cubic-bezier(0.23, 1.2, 0.32, 1);
+    --sidebar-transition-indicator: 0.18s cubic-bezier(0.2, 0, 0, 1);
+    --sidebar-transition-sidebar: 0.25s cubic-bezier(0.2, 0, 0, 1);
     --sidebar-text-scale-small: 0.86; /* 12px (text-xs) / 14px (text-sm) */
     --sidebar-margin-base: 0.75rem;
     --sidebar-padding: 2rem;
@@ -140,11 +140,15 @@ body[data-sidebar-minimized="false"] .nav-item .nav-text {
 
 /* hover highlighting */
 .sidebar-container li:hover a {
-    @apply !text-cream-400 !fill-cream-400 opacity-100;
+    color: var(--md-sys-color-on-primary-container, var(--color-cream-400)) !important;
+    fill: var(--md-sys-color-on-primary-container, var(--color-cream-400)) !important;
+    opacity: 1;
 }
 /* active tab highlighting - applies to the active tab when only when nothing's hovered */
 .sidebar-container:not(:has(li:hover)) li[data-active="true"] a {
-    @apply !text-cream-400 !fill-cream-400 opacity-100;
+    color: var(--md-sys-color-on-primary-container, var(--color-cream-400)) !important;
+    fill: var(--md-sys-color-on-primary-container, var(--color-cream-400)) !important;
+    opacity: 1;
 }
 
 /* ---- Mobile drawer ----
