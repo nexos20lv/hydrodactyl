@@ -1,0 +1,87 @@
+<?php
+
+return [
+    'websocket' => [
+        'description' => 'Permet à l\'utilisateur de se connecter au WebSocket du serveur, lui donnant accès à la sortie console et aux statistiques du serveur en temps réel.',
+        'connect' => 'Permet à un utilisateur de se connecter à l\'instance WebSocket d\'un serveur pour afficher la console en direct.',
+    ],
+    'control' => [
+        'description' => 'Permissions qui contrôlent la capacité d\'un utilisateur à gérer l\'état d\'alimentation d\'un serveur ou à envoyer des commandes.',
+        'console' => 'Permet à un utilisateur d\'envoyer des commandes à l\'instance du serveur via la console.',
+        'start' => 'Permet à un utilisateur de démarrer le serveur s\'il est arrêté.',
+        'stop' => 'Permet à un utilisateur d\'arrêter un serveur s\'il est en cours d\'exécution.',
+        'restart' => 'Permet à un utilisateur d\'effectuer un redémarrage du serveur. Cela lui permet de démarrer le serveur s\'il est hors ligne, mais pas de l\'arrêter complètement.',
+    ],
+    'user' => [
+        'description' => 'Permissions qui permettent à un utilisateur de gérer d\'autres sous-utilisateurs sur un serveur. Il ne pourra jamais modifier son propre compte ni attribuer des permissions qu\'il ne possède pas lui-même.',
+        'create' => 'Permet à un utilisateur de créer de nouveaux sous-utilisateurs pour le serveur.',
+        'read' => 'Permet à l\'utilisateur de consulter les sous-utilisateurs et leurs permissions pour le serveur.',
+        'update' => 'Permet à un utilisateur de modifier d\'autres sous-utilisateurs.',
+        'delete' => 'Permet à un utilisateur de supprimer un sous-utilisateur du serveur.',
+    ],
+    'file' => [
+        'description' => 'Permissions qui contrôlent la capacité d\'un utilisateur à modifier le système de fichiers de ce serveur.',
+        'create' => 'Permet à un utilisateur de créer des fichiers et dossiers supplémentaires via le panneau ou par téléversement direct.',
+        'read' => 'Permet à un utilisateur de voir le contenu d\'un répertoire, mais pas de consulter le contenu des fichiers ni de les télécharger.',
+        'read-content' => 'Permet à un utilisateur de consulter le contenu d\'un fichier donné. Cela lui permettra également de télécharger des fichiers.',
+        'update' => 'Permet à un utilisateur de modifier le contenu d\'un fichier ou d\'un dossier existant.',
+        'delete' => 'Permet à un utilisateur de supprimer des fichiers ou des dossiers.',
+        'archive' => 'Permet à un utilisateur d\'archiver le contenu d\'un répertoire ainsi que de décompresser des archives existantes sur le système.',
+        'sftp' => 'Permet à un utilisateur de se connecter en SFTP et de gérer les fichiers du serveur à l\'aide des autres permissions de fichiers attribuées.',
+    ],
+    'backup' => [
+        'description' => 'Permissions qui contrôlent la capacité d\'un utilisateur à générer et gérer les sauvegardes du serveur.',
+        'create' => 'Permet à un utilisateur de créer de nouvelles sauvegardes pour ce serveur.',
+        'read' => 'Permet à un utilisateur de voir toutes les sauvegardes existantes pour ce serveur.',
+        'delete' => 'Permet à un utilisateur de supprimer des sauvegardes du système.',
+        'download' => 'Permet à un utilisateur de télécharger une sauvegarde du serveur. Attention : cela donne accès à tous les fichiers du serveur contenus dans la sauvegarde.',
+        'restore' => 'Permet à un utilisateur de restaurer une sauvegarde du serveur. Attention : cela peut entraîner la suppression de tous les fichiers actuels du serveur.',
+    ],
+    'allocation' => [
+        'description' => 'Permissions qui contrôlent la capacité d\'un utilisateur à modifier les allocations de ports de ce serveur.',
+        'read' => 'Permet à un utilisateur de voir toutes les allocations actuellement assignées à ce serveur. Les utilisateurs ayant un accès quelconque à ce serveur peuvent toujours voir l\'allocation principale.',
+        'create' => 'Permet à un utilisateur d\'assigner des allocations supplémentaires au serveur.',
+        'update' => 'Permet à un utilisateur de modifier l\'allocation principale du serveur et d\'ajouter des notes à chaque allocation.',
+        'delete' => 'Permet à un utilisateur de supprimer une allocation du serveur.',
+    ],
+    'startup' => [
+        'description' => 'Permissions qui contrôlent la capacité d\'un utilisateur à consulter les paramètres de démarrage de ce serveur.',
+        'read' => 'Permet à un utilisateur de voir les variables de démarrage d\'un serveur.',
+        'update' => 'Permet à un utilisateur de modifier les variables de démarrage du serveur.',
+        'command' => 'Permet à un utilisateur de modifier la commande de démarrage du serveur.',
+        'docker-image' => 'Permet à un utilisateur de modifier l\'image Docker utilisée lors de l\'exécution du serveur.',
+        'software' => 'Permet à un utilisateur de modifier le jeu / logiciel utilisé pour le serveur.',
+    ],
+    'database' => [
+        'description' => 'Permissions qui contrôlent l\'accès d\'un utilisateur à la gestion des bases de données de ce serveur.',
+        'create' => 'Permet à un utilisateur de créer une nouvelle base de données pour ce serveur.',
+        'read' => 'Permet à un utilisateur de voir les bases de données associées à ce serveur.',
+        'update' => 'Permet à un utilisateur de renouveler le mot de passe d\'une base de données. Si l\'utilisateur n\'a pas la permission view_password, il ne verra pas le nouveau mot de passe.',
+        'delete' => 'Permet à un utilisateur de supprimer une base de données de ce serveur.',
+        'view_password' => 'Permet à un utilisateur de voir le mot de passe associé à une base de données de ce serveur.',
+    ],
+    'schedule' => [
+        'description' => 'Permissions qui contrôlent l\'accès d\'un utilisateur à la gestion des tâches planifiées de ce serveur.',
+        'create' => 'Permet à un utilisateur de créer de nouvelles planifications pour ce serveur.',
+        'read' => 'Permet à un utilisateur de voir les planifications et les tâches associées pour ce serveur.',
+        'update' => 'Permet à un utilisateur de modifier les planifications et leurs tâches pour ce serveur.',
+        'delete' => 'Permet à un utilisateur de supprimer des planifications pour ce serveur.',
+    ],
+    'settings' => [
+        'description' => 'Permissions qui contrôlent l\'accès d\'un utilisateur aux paramètres de ce serveur.',
+        'rename' => 'Permet à un utilisateur de renommer ce serveur et d\'en modifier la description.',
+        'reinstall' => 'Permet à un utilisateur de lancer une réinstallation de ce serveur.',
+    ],
+    'activity' => [
+        'description' => 'Permissions qui contrôlent l\'accès d\'un utilisateur aux journaux d\'activité du serveur.',
+        'read' => 'Permet à un utilisateur de consulter les journaux d\'activité du serveur.',
+    ],
+    'mod' => [
+        'description' => 'Permissions qui contrôlent l\'accès d\'un utilisateur au téléchargement et à la mise à jour des mods.',
+        'version' => 'Permet à un utilisateur de choisir la version à télécharger',
+        'loader' => 'Permet à un utilisateur de choisir le chargeur de mods à télécharger',
+        'download' => 'Permet à un utilisateur de télécharger des mods sur le serveur',
+        'resolver' => 'Permet à un utilisateur d\'accéder au résolveur de dépendances',
+        'update' => 'Permet à un utilisateur de mettre à jour les mods actuellement installés',
+    ],
+];

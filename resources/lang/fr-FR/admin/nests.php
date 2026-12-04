@@ -1,0 +1,68 @@
+<?php
+
+return [
+    'notices' => [
+        'created' => 'Un nouveau nest, :name, a été créé avec succès.',
+        'deleted' => 'Le nest demandé a été supprimé du panel avec succès.',
+        'updated' => 'Les options de configuration du nest ont été mises à jour avec succès.',
+    ],
+    'eggs' => [
+        'notices' => [
+            'imported' => 'Cet egg et ses variables associées ont été importés avec succès.',
+            'import_url_host' => 'L\'URL d\'importation de l\'egg ne provient pas d\'un hôte autorisé.',
+            'import_url_scheme' => 'Le schéma de l\'URL d\'importation de l\'egg est invalide.',
+            'import_fetch_failed' => 'La récupération de l\'egg depuis l\'URL a échoué.',
+            'updated_via_import' => 'Cet egg a été mis à jour à l\'aide du fichier fourni.',
+            'deleted' => 'L\'egg demandé a été supprimé du panel avec succès.',
+            'updated' => 'La configuration de l\'egg a été mise à jour avec succès.',
+            'script_updated' => 'Le script d\'installation de l\'egg a été mis à jour et s\'exécutera à chaque installation de serveur.',
+            'egg_created' => 'Un nouvel egg a été créé avec succès. Vous devrez redémarrer les daemons en cours d\'exécution pour appliquer ce nouvel egg.',
+        ],
+    ],
+    'variables' => [
+        'notices' => [
+            'variable_deleted' => 'La variable « :variable » a été supprimée et ne sera plus disponible pour les serveurs après reconstruction.',
+            'variable_updated' => 'La variable « :variable » a été mise à jour. Vous devrez reconstruire les serveurs utilisant cette variable pour appliquer les modifications.',
+            'variable_created' => 'La nouvelle variable a été créée et assignée à cet egg avec succès.',
+        ],
+    ],
+    'index' => [
+        'title' => 'Nests',
+        'subtitle' => 'Tous les nests actuellement disponibles sur ce système.',
+        'warning' => '<strong>Les eggs sont puissants</strong> — les modifier incorrectement peut casser vos serveurs. Évitez d\'éditer les eggs par défaut sauf si vous savez exactement ce que vous faites.',
+        'configured_nests' => 'Nests configurés',
+        'import_egg' => 'Importer un egg',
+        'import_egg_from_url' => 'Importer un egg via URL',
+        'create_new' => 'Créer',
+        'table_description' => 'Description',
+        'table_eggs' => 'Eggs',
+        'import_modal_title' => 'Importer un egg',
+        'egg_file' => 'Fichier de l\'egg',
+        'egg_file_help' => 'Sélectionnez le fichier <code>.json</code> du nouvel egg que vous souhaitez importer.',
+        'associated_nest' => 'Nest associé',
+        'associated_nest_help' => 'Sélectionnez le nest auquel cet egg sera associé dans la liste déroulante. Si vous souhaitez l\'associer à un nouveau nest, vous devrez d\'abord créer ce nest.',
+        'import_button' => 'Importer',
+        'egg_url' => 'URL de l\'egg',
+        'egg_url_help' => 'Saisissez l\'URL du fichier du nouvel egg que vous souhaitez importer.',
+    ],
+    'new' => [
+        'title' => 'Nouveau nest',
+        'subtitle' => 'Configurez un nouveau nest à déployer sur tous les nœuds.',
+        'name_help' => 'Il doit s\'agir d\'un nom de catégorie descriptif englobant tous les eggs de ce nest.',
+        'description' => 'Description',
+    ],
+    'view' => [
+        'title' => 'Nests &rarr; :name',
+        'name_help' => 'Il doit s\'agir d\'un nom de catégorie descriptif englobant toutes les options de ce service.',
+        'description' => 'Description',
+        'nest_id' => 'ID du nest',
+        'nest_id_help' => 'Un identifiant unique utilisé pour identifier ce nest en interne et via l\'API.',
+        'author' => 'Auteur',
+        'author_help' => 'L\'auteur de cette option de service. Veuillez lui adresser vos questions ou problèmes, sauf s\'il s\'agit d\'une option officielle créée par <code>support@pterodactyl.io</code>.',
+        'uuid' => 'UUID',
+        'uuid_help' => 'Un UUID attribué à tous les serveurs utilisant cette option à des fins d\'identification.',
+        'nest_eggs' => 'Eggs du nest',
+        'new_egg' => 'Nouvel egg',
+        'delete_js' => 'Supprimer le nest',
+    ],
+];

@@ -88,6 +88,9 @@ class ServerTransformer extends BaseClientTransformer
                 'id' => $server->group->id,
                 'name' => $server->group->name,
             ] : null,
+            'subdomain' => $server->activeSubdomain && $server->activeSubdomain->domain
+                ? "{$server->activeSubdomain->subdomain}.{$server->activeSubdomain->domain->name}"
+                : null,
         ];
     }
 

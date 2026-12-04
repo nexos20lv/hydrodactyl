@@ -1,0 +1,53 @@
+<?php
+
+return [
+    'exceptions' => [
+        'user_has_servers' => 'Impossible de supprimer un utilisateur ayant des serveurs actifs associés à son compte. Veuillez d\'abord supprimer ses serveurs.',
+    ],
+    'index' => [
+        'can_access' => 'Accès autorisé',
+        'can_access_tooltip' => 'Serveurs auxquels cet utilisateur a accès en tant que sous-utilisateur.',
+        'create_new' => 'Créer',
+        'list' => 'Liste des utilisateurs',
+        'servers_owned' => 'Serveurs possédés',
+        'servers_owned_tooltip' => 'Serveurs dont cet utilisateur est le propriétaire.',
+        'subtitle' => 'Tous les utilisateurs enregistrés sur le système.',
+        'title' => 'Liste des utilisateurs',
+    ],
+    'new' => [
+        'administrator' => 'Administrateur',
+        'administrator_help' => 'Définir sur « Oui » donne à cet utilisateur un accès administrateur complet.',
+        'breadcrumb' => 'Créer',
+        'default_language' => 'Langue par défaut',
+        'default_language_help' => 'La langue par défaut utilisée pour afficher le panel à cet utilisateur.',
+        'generated_password' => 'Mot de passe généré :',
+        'identity' => 'Identité',
+        'name_first' => 'Prénom',
+        'name_last' => 'Nom',
+        'password_notice' => 'Fournir un mot de passe est facultatif. Les e-mails de création invitent les nouveaux utilisateurs à définir leur mot de passe lors de leur première connexion.',
+        'permissions' => 'Permissions',
+        'submit' => 'Créer l\'utilisateur',
+        'subtitle' => 'Ajouter un nouvel utilisateur au système.',
+        'title' => 'Créer un utilisateur',
+    ],
+    'notices' => [
+        'account_created' => 'Le compte a été créé avec succès.',
+        'account_updated' => 'Le compte a été mis à jour avec succès.',
+    ],
+    'view' => [
+        'administrator' => 'Administrateur',
+        'administrator_help' => 'Définir sur « Oui » donne à cet utilisateur un accès administrateur complet.',
+        'default_language' => 'Langue par défaut',
+        'default_language_help' => 'La langue par défaut utilisée pour afficher le panel à cet utilisateur.',
+        'delete_button' => 'Supprimer l\'utilisateur',
+        'delete_title' => 'Supprimer l\'utilisateur',
+        'delete_warning' => 'Aucun serveur ne doit être associé à ce compte pour pouvoir le supprimer.',
+        'identity' => 'Identité',
+        'name_first' => 'Prénom',
+        'name_last' => 'Nom',
+        'password_help' => 'Laissez vide pour conserver le mot de passe actuel de cet utilisateur. L\'utilisateur ne recevra aucune notification si le mot de passe est modifié.',
+        'permissions' => 'Permissions',
+        'submit' => 'Mettre à jour l\'utilisateur',
+        'title' => 'Gérer l\'utilisateur : :username',
+    ],
+];

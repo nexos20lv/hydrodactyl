@@ -57,6 +57,7 @@ export interface Server {
     egg: string;
     daemonType: string;
     group: ServerGroupMembership | null;
+    subdomain: string | null;
     allowedWebhookTypes: Record<string, string>;
     webhookType: string | null;
     webhookUrl: string | null;
@@ -91,6 +92,7 @@ export const rawDataToServerObject = ({ attributes: data }: FractalResponseData)
     egg: data.egg,
     daemonType: data.daemonType,
     group: data.groups ? { id: data.groups.id, name: data.groups.name } : null,
+    subdomain: typeof data.subdomain === 'string' && data.subdomain.length > 0 ? data.subdomain : null,
     allowedWebhookTypes: data.allowedWebhookTypes,
     webhookType: data.webhook_type || null,
     webhookUrl: data.webhook_url || null,

@@ -1,0 +1,40 @@
+<?php
+
+return [
+    'breadcrumb' => [
+        'admin' => 'Administration',
+        'settings' => 'Paramètres',
+    ],
+    'copyright' => 'Copyright &copy; 2015 - :year <a href="https://blueprint.zip/">BlueprintFramework</a> et <a href="https://hydrodactyl.dev">Hydrodactyl</a>.',
+    'exit_admin_control' => 'Quitter l\'administration',
+    'logout' => 'Déconnexion',
+    'logout_confirm_button' => 'Se déconnecter',
+    'logout_confirm_title' => 'Voulez-vous vous déconnecter ?',
+    'settings_nav' => [
+        'advanced' => 'Avancé',
+        'branding' => 'Apparence & Logo',
+        'captcha' => 'Captcha',
+        'custom_navigation' => 'Navigation personnalisée',
+        'domains' => 'Domaines',
+        'general' => 'Général',
+        'mail' => 'E-mail',
+    ],
+    'sidebar' => [
+        'application_api' => 'API Application',
+        'basic_administration' => 'ADMINISTRATION DE BASE',
+        'databases' => 'Bases de données',
+        'locations' => 'Emplacements',
+        'management' => 'GESTION',
+        'mounts' => 'Montages',
+        'nests' => 'Nests',
+        'nodes' => 'Nœuds',
+        'overview' => 'Aperçu',
+        's3_buckets' => 'Buckets S3',
+        'servers' => 'Serveurs',
+        'service_management' => 'GESTION DES SERVICES',
+        'settings' => 'Paramètres',
+        'toggle_navigation' => 'Basculer la navigation',
+        'users' => 'Utilisateurs',
+    ],
+    'validation_error' => 'Une erreur est survenue lors de la validation des données fournies.',
+];

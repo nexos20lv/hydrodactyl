@@ -33,7 +33,7 @@ class ClientController extends ClientApiController
         $builder = QueryBuilder::for(
             Server::query()->with(array_merge(
                 $this->getIncludesForTransformer($transformer, ['node']),
-                ['group', 'allocations', 'egg', 'transfer', 'subusers']
+                ['group', 'allocations', 'egg', 'transfer', 'subusers', 'activeSubdomain.domain']
             ))
         )->allowedFilters([
             'uuid',

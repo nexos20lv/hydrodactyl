@@ -1,4 +1,5 @@
-import { Grip } from '@gravity-ui/icons';
+import { Check, Copy, Grip } from '@gravity-ui/icons';
+import copy from 'copy-to-clipboard';
 import { Fragment, memo, useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
@@ -76,6 +77,22 @@ const ServerRow = ({ server, className, hideGroup, dragHandleProps }: ServerRowP
     const [isSuspended, setIsSuspended] = useState(server.status === 'suspended');
     const [isInstalling, setIsInstalling] = useState(server.status === 'installing');
     const [stats, setStats] = useState<ServerStats | null>(null);
+    const [copied, setCopied] = useState(false);
+
+    const defaultAllocation = server.allocations.find((alloc) => alloc.isDefault) ?? server.allocations[0];
+    const fallbackAddress = defaultAllocation
+        ? `${defaultAllocation.alias || ip(defaultAllocation.ip)}:${defaultAllocation.port}`
+        : '';
+    const displayAddress = server.subdomain || fallbackAddress;
+
+    const handleCopyAddress = (e: React.MouseEvent<HTMLButtonElement>) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!displayAddress) return;
+        copy(displayAddress);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 1600);
+    };
 
     // Memoized so its identity is stable across renders. Using an inline function
     // here as a useEffect dependency makes the polling effect re-fire every render
@@ -140,15 +157,32 @@ const ServerRow = ({ server, className, hideGroup, dragHandleProps }: ServerRowP
                         <div className={'status-bar'} />
                     </div>
                     <div className='flex items-center gap-2 min-w-0'>
-                        <p className='text-sm text-secondary truncate tabular-nums'>
-                            {server.allocations
-                                .filter((alloc) => alloc.isDefault)
-                                .map((allocation) => (
-                                    <Fragment key={allocation.ip + allocation.port.toString()}>
-                                        {allocation.alias || ip(allocation.ip)}:{allocation.port}
-                                    </Fragment>
-                                ))}
-                        </p>
+                        {displayAddress && (
+                            <div className='inline-flex items-center gap-1.5 min-w-0'>
+                                <p
+                                    className={
+                                        server.subdomain
+                                            ? 'text-sm font-mono text-[var(--md-sys-color-primary,var(--color-hydro-400))] truncate'
+                                            : 'text-sm text-secondary truncate tabular-nums'
+                                    }
+                                >
+                                    {displayAddress}
+                                </p>
+                                <button
+                                    type='button'
+                                    onClick={handleCopyAddress}
+                                    aria-label={copied ? 'Adresse copiée' : `Copier ${displayAddress}`}
+                                    title={copied ? 'Copié' : 'Copier l’adresse'}
+                                    className='inline-flex items-center justify-center rounded-full p-1 text-secondary hover:text-primary hover:bg-[var(--md-sys-color-primary-container,var(--color-mocha-300))] transition-colors duration-150 cursor-pointer shrink-0'
+                                >
+                                    {copied ? (
+                                        <Check className='size-3.5 text-emerald-400' />
+                                    ) : (
+                                        <Copy className='size-3.5' />
+                                    )}
+                                </button>
+                            </div>
+                        )}
                         {server.group && !hideGroup && (
                             <span className='inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[var(--md-sys-color-primary-container,var(--color-mocha-400))] text-[var(--md-sys-color-on-primary-container,var(--color-accent))]'>
                                 {server.group.name}
